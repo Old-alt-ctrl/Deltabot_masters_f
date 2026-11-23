@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <?AutomationStudio WorkingVersion="6.7" FileVersion="4.9"?>
 <Hardware xmlns="http://br-automation.co.at/AS/Hardware">
-  <Module Name="VSC122T25.051P-000" Type="VSC122T25.051P-000" Version="1.11.0.1105" NodeNumber="1">
+  <Module Name="VSC122T25.051P-000" Type="VSC122T25.051P-000" Version="1.11.0.940" NodeNumber="1">
     <Connection Connector="PLK1" TargetModule="X20EM0613" TargetConnector="IF3">
       <Cable Type="PowerlinkCable" Length="10" Version="1.0.0.3" />
     </Connection>
     <Parameter ID="Supervision" Value="off" />
     <Parameter ID="ResponseTimeout" Value="200" />
-    <Parameter ID="VisionConfig" Value="gCamera" />
+    <Parameter ID="VisionConfig" Value="Cam1" />
   </Module>
   <Module Name="X20BM11" Type="X20BM11" Version="1.1.0.0">
     <Connection Connector="X2X1" TargetModule="X20EM0613" TargetConnector="IF6" />
@@ -60,6 +60,7 @@
       <Parameter ID="SubnetMask" Value="255.255.255.0" />
     </Connector>
     <Parameter ID="ConfigurationID" Value="DeltaBot_X20CP0484" />
+    <Parameter ID="Simulation" Value="1" />
     <Parameter ID="TimerDeviceType" Value="EPLX2X" />
     <Parameter ID="TimerDevice" Value="X20EM0613.IF3" />
     <Parameter ID="TaskClassIdleTime" Value="4000" />

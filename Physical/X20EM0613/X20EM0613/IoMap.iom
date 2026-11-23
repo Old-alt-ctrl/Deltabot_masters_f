@@ -3,4 +3,8 @@ VAR_CONFIG
 	::Dopravnik:do_Start AT %QX."X20DO6322_a".DigitalOutput02;
 	::Dopravnik:do_SpP AT %QX."X20DO6322_a".DigitalOutput03;
 	::Dopravnik:do_SpM AT %QX."X20DO6322_a".DigitalOutput04;
+	::cam_status AT %ID."VSC122T25.051P-000".CameraStatus;
+	::Kamera1:do_Gain AT %QB."VSC122T25.051P-000".GainLevel;
+	::Kamera1:do_Focus AT %QW."VSC122T25.051P-000".SetFocus;
+	::Kamera1:do_Exposure AT %QD."VSC122T25.051P-000".ExposureTime01;
 END_VAR

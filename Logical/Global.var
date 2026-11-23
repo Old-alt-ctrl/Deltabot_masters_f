@@ -4,4 +4,5 @@ VAR
 	W : LREAL;
 	V : LREAL;
 	U : LREAL;
+	cam_status : UDINT;
 END_VAR

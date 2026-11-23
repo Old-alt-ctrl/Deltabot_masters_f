@@ -1,0 +1,5 @@
+VAR
+	do_Gain : USINT := 1; (*GainLevel*)
+	do_Exposure : UDINT := 60155; (*ExposureTime*)
+	do_Focus : UINT := 58454; (*SetFocus*)
+END_VAR
