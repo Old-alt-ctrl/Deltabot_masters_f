@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Content id="WVGA_LS1_contentCamConv" guid="b45c1a45-0b76-487c-932b-7099331b0f0e" height="420" width="690" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Widgets>
-    <Widget xsi:type="widgets.brease.GroupBox" id="GroupBox2" top="10" left="20" width="655" height="395" zIndex="0" text="CONVEYOR">
+    <Widget xsi:type="widgets.brease.GroupBox" id="GroupBox2" top="10" left="20" width="300" height="395" zIndex="0" text="CONVEYOR">
       <Widgets>
         <Widget xsi:type="widgets.brease.ToggleButton" id="OnOff" top="32" left="49" width="90" height="90" zIndex="0" image="Media/Img_WVGA_LS1/Symbols/On.svg" checkedBackColor="rgba(255, 128, 0, 1)" />
         <Widget xsi:type="widgets.brease.ToggleButton" id="StartConv" top="33" left="159" width="90" height="90" zIndex="1" image="Media/Img_WVGA_LS1/Symbols/Start.svg" checkedBackColor="rgba(255, 128, 0, 1)" />
@@ -9,6 +9,16 @@
         <Widget xsi:type="widgets.brease.ToggleButton" id="SpeedMinus" top="153" left="159" width="90" height="90" zIndex="3" image="Media/Img_WVGA_LS1/Arrow/ArrowDown.svg" checkedBackColor="rgba(255, 128, 0, 1)" />
         <Widget xsi:type="widgets.brease.ToggleButton" id="RunSigConv" top="253" left="39" width="80" height="80" zIndex="4" text="Run" disabledBackColor="rgba(105, 105, 105, 1)" checkedBackColor="rgba(0, 255, 0, 1)" checkedTextColor="rgba(0, 0, 0, 1)" checkedImageColor="rgba(0, 255, 0, 1)" checkedBorderColor="rgba(0, 255, 0, 1)" disabledCheckedBackColor="rgba(0, 255, 0, 1)" enable="false" />
         <Widget xsi:type="widgets.brease.ToggleButton" id="ErrorSigConv" top="252" left="179" width="80" height="80" zIndex="5" image="Media/Img_WVGA_LS1/Alarm/Alarm.svg" disabledBackColor="rgba(105, 105, 105, 1)" checkedBackColor="rgba(255, 0, 0, 1)" checkedTextColor="rgba(0, 0, 0, 1)" checkedImageColor="rgba(255, 255, 255, 1)" checkedBorderColor="rgba(255, 0, 0, 1)" disabledCheckedBackColor="rgba(255, 0, 0, 1)" enable="false" />
+      </Widgets>
+    </Widget>
+    <Widget xsi:type="widgets.brease.GroupBox" id="GroupBox3" top="10" left="340" width="335" height="395" zIndex="1" text="CAMERA">
+      <Widgets>
+        <Widget xsi:type="widgets.brease.ToggleButton" id="BlobEn" top="32" left="39" width="131" height="90" zIndex="0" image="Media/Img_WVGA_LS1/Symbols/Webcam.svg" text="Blob" mouseDownBackColor="rgba(255, 128, 0, 1)" checkedBackColor="rgba(255, 255, 255, 0)" />
+        <Widget xsi:type="widgets.brease.ToggleButton" id="RunSigCam" top="37" left="199" width="80" height="80" zIndex="1" text="Run" disabledBackColor="rgba(105, 105, 105, 1)" checkedBackColor="rgba(0, 255, 0, 1)" checkedTextColor="rgba(0, 0, 0, 1)" checkedImageColor="rgba(0, 255, 0, 1)" checkedBorderColor="rgba(0, 255, 0, 1)" disabledCheckedBackColor="rgba(0, 255, 0, 1)" enable="false" />
+        <Widget xsi:type="widgets.brease.NumericOutput" id="NumericOutput8" top="173" left="19" width="91" zIndex="2" />
+        <Widget xsi:type="widgets.brease.NumericOutput" id="NumericOutput7" top="134" left="20" width="91" zIndex="3" />
+        <Widget xsi:type="widgets.brease.Label" id="Label4" top="133" left="118" width="32" zIndex="4" text="X" />
+        <Widget xsi:type="widgets.brease.Label" id="Label5" top="173" left="119" width="32" zIndex="5" text="Y" />
       </Widgets>
     </Widget>
   </Widgets>

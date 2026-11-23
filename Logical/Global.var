@@ -1,4 +1,5 @@
 VAR
+	gVision : Vision_typ;
 	DAxis : MpDelta3Axis;
 	DPara : MpDelta3AxisParType;
 	W : LREAL;

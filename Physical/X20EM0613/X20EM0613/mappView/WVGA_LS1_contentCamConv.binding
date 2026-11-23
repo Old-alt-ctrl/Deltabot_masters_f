@@ -17,5 +17,21 @@
 	<Source xsi:type="opcUa" refId="::Dopravnik:conSpm" attribute="value" />
 	<Target xsi:type="brease" contentRefId="WVGA_LS1_contentCamConv" widgetRefId="SpeedMinus" attribute="value" />
 	</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Kamera1:butBlobEn" attribute="value" />
+<Target xsi:type="brease" contentRefId="WVGA_LS1_contentCamConv" widgetRefId="BlobEn" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Kamera1:butBlobEn" attribute="value" />
+<Target xsi:type="brease" contentRefId="WVGA_LS1_contentCamConv" widgetRefId="RunSigCam" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Kamera1:CapPosX" attribute="node" />
+<Target xsi:type="brease" contentRefId="WVGA_LS1_contentCamConv" widgetRefId="NumericOutput7" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Kamera1:CapPosY" attribute="node" />
+<Target xsi:type="brease" contentRefId="WVGA_LS1_contentCamConv" widgetRefId="NumericOutput8" attribute="node" />
+</Binding>
 </Bindings>
 </BindingsSet>

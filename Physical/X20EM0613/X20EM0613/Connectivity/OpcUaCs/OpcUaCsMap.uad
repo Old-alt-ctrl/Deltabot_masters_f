@@ -39,5 +39,10 @@
       <Variable Name="conSpp" />
       <Variable Name="conSt" />
     </Task>
+    <Task Name="Kamera1">
+      <Variable Name="butBlobEn" />
+      <Variable Name="CapPosX" />
+      <Variable Name="CapPosY" />
+    </Task>
   </Module>
 </OpcUaSource>

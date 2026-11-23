@@ -7,4 +7,14 @@ VAR_CONFIG
 	::Kamera1:do_Gain AT %QB."VSC122T25.051P-000".GainLevel;
 	::Kamera1:do_Focus AT %QW."VSC122T25.051P-000".SetFocus;
 	::Kamera1:do_Exposure AT %QD."VSC122T25.051P-000".ExposureTime01;
+	::gVision.Blob.Enable AT %QX."VSC122T25.051P-000".Enable_In_1;
+	::gVision.Blob.NumSearMax AT %QB."VSC122T25.051P-000".NumSearchMax_In_1;
+	::gVision.Cam.ImgAcqReady AT %IX."VSC122T25.051P-000".ImageAcquisitionReady;
+	::gVision.Cam.ImgProcActive AT %IX."VSC122T25.051P-000".ImageProcessingActive;
+	::gVision.Cam.Trigger AT %QX."VSC122T25.051P-000".ImageAcquisition;
+	::gVision.Cam.AccAcquisitions AT %IB."VSC122T25.051P-000".AcceptedAcquisitionCnt;
+	::gVision.Cam.ComAcquisitions AT %IB."VSC122T25.051P-000".CompletedAcquisitionCnt;
+	::gVision.Blob.NumResults AT %IB."VSC122T25.051P-000".NumResults_Out_1;
+	::gVision.Blob.PosX AT %ID."VSC122T25.051P-000".PositionX_Out_101;
+	::gVision.Blob.PosY AT %ID."VSC122T25.051P-000".PositionY_Out_101;
 END_VAR

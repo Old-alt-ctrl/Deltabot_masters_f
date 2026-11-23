@@ -2,4 +2,19 @@ VAR
 	do_Gain : USINT := 1; (*GainLevel*)
 	do_Exposure : UDINT := 60155; (*ExposureTime*)
 	do_Focus : UINT := 58454; (*SetFocus*)
+	butBlobEn : BOOL; (*Button HMI blob enable*)
+END_VAR
+VAR CONSTANT
+	VirLineY : REAL := 1500; (*Snimaci cara - uprosted snimace v ose Y*)
+END_VAR
+VAR
+	HasPrevPos : BOOL; (*Platna poloha z min snimku*)
+	PrevPosY : REAL; (*Poloha z min. snimku*)
+	CurPosY : REAL; (*Aktualni poloha v Y*)
+	LastAccAcq : USINT; (*Pamet prijatych snimku*)
+	LastCompAcq : USINT; (*Pamet dokoncenych snimku*)
+	ObjCaptured : BOOL; (*Puls po protnuti cary VirLineY*)
+	CapPosX : REAL; (*Poloha dilu v ose X*)
+	CapPosY : REAL; (*Poloha dilu v ose Y*)
+	CapAng : REAL; (*Uhel natoceni dilu [°]*)
 END_VAR
