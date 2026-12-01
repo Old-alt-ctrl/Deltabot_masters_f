@@ -1,13 +1,15 @@
 
 PROGRAM _INIT
 	(* Insert code here *)
+	
+	
 END_PROGRAM
 
 PROGRAM _CYCLIC
 	(* Insert code here *)
+	ObjCaptured := FALSE;
 	IF butBlobEn THEN
 		gVision.Blob.Enable := TRUE;
-		ObjCaptured := FALSE;
 	
 		IF gVision.Cam.ImgAcqReady AND NOT gVision.Cam.ImgProcActive AND NOT gVision.Cam.Trigger THEN
 			gVision.Cam.Trigger := TRUE;
@@ -20,16 +22,16 @@ PROGRAM _CYCLIC
 			LastCompAcq := gVision.Cam.ComAcquisitions;
 
 			IF gVision.Blob.NumResults > 0 THEN
-				CurPosY := DINT_TO_REAL(gVision.Blob.PosY) * 0.01;
+				CurPosX := DINT_TO_REAL(gVision.Blob.PosX) * 0.01;
 
-				IF HasPrevPos AND (PrevPosY < VirLineY) AND (CurPosY >= VirLineY) THEN
-					CapPosX := DINT_TO_REAL(gVision.Blob.PosX) * 0.01;
-					CapPosY := CurPosY;
+				IF HasPrevPos AND (PrevPosX < VirLineX) AND (CurPosX >= VirLineX) THEN
+					CapPosY := DINT_TO_REAL(gVision.Blob.PosY) * 0.01;
+					CapPosX := CurPosX;
 					CapAng := INT_TO_REAL(gVision.Blob.Orientation) * 0.01;
 					ObjCaptured := TRUE;
 				END_IF;
 
-				PrevPosY := CurPosY;
+				PrevPosX := CurPosX;
 				HasPrevPos := TRUE;
 			ELSE
 				HasPrevPos := FALSE;
@@ -37,6 +39,10 @@ PROGRAM _CYCLIC
 		END_IF;
 	ELSE
 		gVision.Blob.Enable := FALSE;
+		gVision.Cam.Trigger := FALSE;
+		HasPrevPos := FALSE;
+		LastAccAcq := gVision.Cam.AccAcquisitions;
+		LastCompAcq := gVision.Cam.ComAcquisitions;
 	END_IF
 		
 END_PROGRAM

@@ -4,5 +4,8 @@
   <Element ID="Cam1" Type="visioncomponent">
     <Property ID="VisionApplicationReference" Value="ViApplication" />
     <Group ID="CalibrationSelections" />
+    <Group ID="VisionCalibrationReferences">
+      <Property ID="CalibrationSetReference[1]" Value="calApp_1" />
+    </Group>
   </Element>
 </Configuration>

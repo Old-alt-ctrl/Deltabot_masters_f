@@ -1,0 +1,47 @@
+{
+  "Diagnostic": {
+    "Calibration": {
+      "Mean Error": 0.3045139196567515
+    },
+    "Image Quality": {
+      "1848050020_RAW.bmp": {
+        "Quality": 0.5556192618151993
+      },
+      "2143548020_RAW.bmp": {
+        "Quality": 0.5028052276260557
+      }
+    },
+    "Sequence Quality": {
+      "Field of View Quality": 1.0,
+      "Tilt Quality": 1.759902688933876e-05
+    }
+  },
+  "Output": {
+    "Camera Parameters": {
+      "Camera Model": {
+        "Kappa": 24.684665176355647,
+        "Scan Type": "Area Scan (Division)"
+      },
+      "Center": {
+        "Column": 1391.0328958907307,
+        "Row": 1030.761251848188
+      },
+      "Pixel": {
+        "Height": 4.8,
+        "Width": 4.804398502151078
+      },
+      "Projection": {
+        "Focal Length": 9.171112792441576,
+        "Projection": "Projective"
+      }
+    },
+    "Pose": {
+      "RotX": 0.3511261833424919,
+      "RotY": 0.19897864931299608,
+      "RotZ": 90.57944088750615,
+      "TransX": -15.548384085178643,
+      "TransY": 137.10221107615598,
+      "TransZ": 286.78750628543213
+    }
+  }
+}
