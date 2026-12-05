@@ -10,14 +10,15 @@ PROGRAM _CYCLIC
 	ObjCaptured := FALSE;
 	IF butBlobEn THEN
 		gVision.Blob.Enable := TRUE;
-	
-		IF gVision.Cam.ImgAcqReady AND NOT gVision.Cam.ImgProcActive AND NOT gVision.Cam.Trigger THEN
+		TrigTimer(IN := NOT gVision.Cam.Trigger, PT := T#50ms);
+
+		IF TrigTimer.Q AND gVision.Cam.ImgAcqReady AND NOT gVision.Cam.ImgProcActive AND NOT gVision.Cam.Trigger THEN
 			gVision.Cam.Trigger := TRUE;
-		END_IF
+		END_IF;
 		IF gVision.Cam.AccAcquisitions <> LastAccAcq THEN
 			gVision.Cam.Trigger := FALSE;
 			LastAccAcq := gVision.Cam.AccAcquisitions;
-		END_IF
+		END_IF;
 		IF gVision.Cam.ComAcquisitions <> LastCompAcq THEN
 			LastCompAcq := gVision.Cam.ComAcquisitions;
 
@@ -27,7 +28,7 @@ PROGRAM _CYCLIC
 				IF HasPrevPos AND (PrevPosX < VirLineX) AND (CurPosX >= VirLineX) THEN
 					CapPosY := DINT_TO_REAL(gVision.Blob.PosY) * 0.01;
 					CapPosX := CurPosX;
-					CapAng := INT_TO_REAL(gVision.Blob.Orientation) * 0.01;
+					//CapAng := INT_TO_REAL(gVision.Blob.Orientation) * 0.01;
 					ObjCaptured := TRUE;
 				END_IF;
 
@@ -40,10 +41,11 @@ PROGRAM _CYCLIC
 	ELSE
 		gVision.Blob.Enable := FALSE;
 		gVision.Cam.Trigger := FALSE;
+		TrigTimer(IN := FALSE);
 		HasPrevPos := FALSE;
 		LastAccAcq := gVision.Cam.AccAcquisitions;
 		LastCompAcq := gVision.Cam.ComAcquisitions;
-	END_IF
+	END_IF;
 		
 END_PROGRAM
 

@@ -6,6 +6,7 @@ TYPE
 		ImgProcActive : BOOL; (*IN - Kamera vypocitava*)
 		AccAcquisitions : USINT; (*IN - Citac prijatych triggeru*)
 		ComAcquisitions : USINT; (*IN - Citac dokoncenych obrazku*)
+		FailAcq : USINT; (*IN - citac failed acquisitions*)
 	END_STRUCT;
 	VisionBlob_typ : 	STRUCT 
 		Enable : BOOL; (*OUT - povoleni funkce*)

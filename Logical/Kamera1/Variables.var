@@ -1,7 +1,7 @@
 VAR
 	do_Gain : USINT := 1; (*GainLevel*)
-	do_Exposure : UDINT := 49803; (*ExposureTime*)
-	do_Focus : UINT := 64212; (*SetFocus*)
+	do_Exposure : UDINT := 48607; (*ExposureTime*)
+	do_Focus : UINT := 65503; (*SetFocus*)
 	butBlobEn : BOOL; (*Button HMI blob enable*)
 END_VAR
 VAR CONSTANT
@@ -21,5 +21,8 @@ VAR
 	CapAng : REAL; (*Uhel natoceni dilu [°]*)
 END_VAR
 VAR CONSTANT
-	VirLineX : REAL := -20; (*Snimaci cara - vzhledem ke kalibraci a jeho stredu*)
+	VirLineX : REAL := -60; (*Snimaci cara - vzhledem ke kalibraci a jeho stredu*)
+END_VAR
+VAR
+	TrigTimer : TON;
 END_VAR

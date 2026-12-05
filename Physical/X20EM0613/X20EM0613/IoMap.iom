@@ -17,4 +17,5 @@ VAR_CONFIG
 	::gVision.Blob.NumResults AT %IB."VSC122T25.051P-000".NumResults_Out_1;
 	::gVision.Blob.PosX AT %ID."VSC122T25.051P-000".PositionX_Out_101;
 	::gVision.Blob.PosY AT %ID."VSC122T25.051P-000".PositionY_Out_101;
+	::gVision.Cam.FailAcq AT %IB."VSC122T25.051P-000".FailedAcquisitionCnt;
 END_VAR

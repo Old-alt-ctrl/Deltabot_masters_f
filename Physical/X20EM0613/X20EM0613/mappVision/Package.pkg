@@ -7,5 +7,6 @@
     <Object Type="File">viApp.visionapplication</Object>
     <Object Type="File">calApp.visioncalibration</Object>
     <Object Type="File">calApp_1.visioncalibration</Object>
+    <Object Type="File">calApp_2.visioncalibration</Object>
   </Objects>
 </Package>

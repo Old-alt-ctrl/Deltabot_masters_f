@@ -1,0 +1,75 @@
+
+VAR
+	(* === Ovladaci tlacitka a rezimy === *)
+	butBeltRun : BOOL := FALSE; (* Signal, ze dopravnikovy pas bezi *)
+	butAutoSpeed : BOOL := TRUE; (* Automaticka aktualizace rychlosti ze 2 car *)
+	butRobotEn : BOOL := FALSE; (* HLAVNI BEZPECNOSTNI POVOLENI POHYBU ROBOTA *)
+
+	(* === Synchronizace snimku z kamery === *)
+	LastFrameCnt : UDINT := 0;
+	PrevPosX : REAL := 0.0;
+	HasPrevPos : BOOL := FALSE;
+
+	(* === Dve virtualni cary - aproximace rychlosti a zachyt === *)
+	VirLine1 : REAL := -120.0; (* 1. cara [mm] - start mereni rychlosti *)
+	VirLine2 : REAL := -20.0; (* 2. cara [mm] - konec mereni rychlosti + zachyt pro robota *)
+	PosLine1 : REAL := 0.0; (* Skutecna poloha za 1. carou [mm] *)
+	PosLine2 : REAL := 0.0; (* Skutecna poloha za 2. carou [mm] *)
+	SpeedTimer : TON;
+	SpeedMeasActive : BOOL := FALSE;
+	MeasuredSpeed : REAL := 0.0; (* Posledni vypoctena rychlost [mm/s] *)
+	BeltSpeed : REAL := 100.0; (* Aktivni rychlost pasu pro virtualni enkoder [mm/s] *)
+	ObjCaptured : BOOL := FALSE;
+	CaptureCount : UDINT := 0;
+
+	(* === Virtualni enkoder a transformace do Delta robota === *)
+	TaskCycleTime : REAL := 0.002; (* Perioda cyklu tohoto programu [s] (0.002 = 2 ms, 0.010 = 10 ms) *)
+	SimBeltPos : REAL := 0.0; (* Integrovana draha pasu [mm] *)
+	LatchedCamX : REAL := 0.0;
+	LatchedCamY : REAL := 0.0;
+	LatchedAng : REAL := 0.0;
+	LatchedBeltPos : REAL := 0.0;
+	DeltaBelt : REAL := 0.0;
+	OffsetX : REAL := -381.72; (* Posun X mezi kamerou a bazi robota [mm] *)
+	OffsetY : REAL := -117.65; (* Posun Y mezi kamerou a bazi robota [mm] *)
+	DirY : REAL := 1.0; (* Orientace osy Y robota vuci kamere: 1.0 nebo -1.0 *)
+	TargetX : REAL := 0.0; (* Aktualni poloha matice v souradnicich robota X [mm] *)
+	TargetY : REAL := 0.0; (* Aktualni poloha matice v souradnicich robota Y [mm] *)
+	HasTarget : BOOL := FALSE;
+
+	(* === Bezpecnostni limity pracovniho prostoru robota [mm] === *)
+	SafeMinX : REAL := -120.0;
+	SafeMaxX : REAL := 120.0;
+	SafeMinY : REAL := -120.0;
+	SafeMaxY : REAL := 120.0;
+	SafeMinZ : REAL := 45.0; (* TVRDY SPODNI LIMIT - ochrana proti narazu do pasu! *)
+
+	(* === Souradnice pro Pick & Place [mm] === *)
+	HomeX : REAL := 0.0;
+	HomeY : REAL := 0.0;
+	HomeZ : REAL := 240;
+	SafeZ : REAL := 100.0; (* Bezpecna prejezdova vyska nad pasem *)
+	PickZ : REAL := 60.0; (* Vyska uchopeni matice (musi byt >= SafeMinZ) *)
+	PlaceX : REAL := 0.0; (* Odkladaci pozice X mimo pas *)
+	PlaceY : REAL := 100.0; (* Odkladaci pozice Y mimo pas *)
+	PlaceZ : REAL := 80.0; (* Vyska polozeni matice *)
+	DescendTime : REAL := 0.15; (* Cas sjezdu ze SafeZ na PickZ [s] pro predstih *)
+	// 320 mm / 160 mm od kraje
+	(* === Stavovy automat a vystupy na knihovnu Delta robota === *)
+	PickState : UINT := 0;
+	GoalX : REAL := 0.0;
+	GoalY : REAL := 0.0;
+	GoalZ : REAL := 240.0;
+	GoalAng : REAL := 0.0;
+	RobCmdMove : BOOL := FALSE; (* Povel ke startu pohybu na GoalX/Y/Z *)
+	RobInPosition : BOOL := FALSE; (* Zpetna vazba z knihovny robota, ze dojel do cile *)
+	GripperOn : BOOL := FALSE; (* Ovladani prisavky / chapadla *)
+	GripTimer : TON;
+	PickedCount : UDINT := 0;
+	MissedCount : UDINT := 0;
+	SafetyFault : BOOL := FALSE;
+END_VAR
+
+VAR CONSTANT
+
+END_VAR

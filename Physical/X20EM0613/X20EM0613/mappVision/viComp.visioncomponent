@@ -3,9 +3,14 @@
 <Configuration>
   <Element ID="Cam1" Type="visioncomponent">
     <Property ID="VisionApplicationReference" Value="ViApplication" />
-    <Group ID="CalibrationSelections" />
+    <Group ID="CalibrationSelections">
+      <Group ID="VASelInstance[1]">
+        <Property ID="VAName" Value="ViApplication" />
+        <Property ID="CalSelection" Value="MSxjYWxBcHBfMi5jYWwK" />
+      </Group>
+    </Group>
     <Group ID="VisionCalibrationReferences">
-      <Property ID="CalibrationSetReference[1]" Value="calApp_1" />
+      <Property ID="CalibrationSetReference[1]" Value="calApp_2" />
     </Group>
   </Element>
 </Configuration>
